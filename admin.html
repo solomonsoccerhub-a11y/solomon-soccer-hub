@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1424">
+  <title>Admin | Solomon Soccer Hub</title>
+ <link rel="icon" type="image/png" href="logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+  <img class="brand-logo" src="logo.png" alt="Solomon Soccer Hub Logo">
+  <span>SOLOMON <b>SOCCER HUB</b><small>ADMINISTRATION</small></span>
+    </a>
+    <a class="admin-link" href="index.html">VIEW WEBSITE</a>
+  </header>
+  <main class="admin-wrap">
+    <section id="login-panel" class="panel login-panel">
+      <div class="eyebrow">PRIVATE AREA</div><h1>Admin login</h1>
+      <p class="muted">Sign in to publish and manage your stories.</p>
+      <form id="login-form">
+        <label>Email address<input id="email" type="email" autocomplete="username" required></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary-btn" type="submit">Log in</button>
+        <p id="login-message" class="form-message"></p>
+      </form>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="dashboard-top"><div><div class="eyebrow">YOUR NEWSROOM</div><h1>Stories dashboard</h1><p class="muted">Write, edit and publish your football stories.</p></div><button id="logout-btn" class="secondary-btn">Log out</button></div>
+      <section class="panel">
+        <h2 id="editor-heading">Publish a story</h2>
+        <form id="story-form">
+          <input id="story-id" type="hidden">
+          <label>Headline<input id="headline" maxlength="180" placeholder="Write your story headline" required></label>
+          <label>Featured photo<input id="photo" type="file" accept="image/*"></label>
+          <div id="photo-preview" class="photo-preview" hidden></div>
+          <label>Full story<textarea id="body" rows="13" placeholder="Write or paste your full story here…" required></textarea></label>
+          <div class="form-actions"><button class="primary-btn" type="submit">Publish story</button><button id="cancel-edit" class="secondary-btn" type="button" hidden>Cancel edit</button></div>
+          <p id="save-message" class="form-message"></p>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Published stories</h2><div id="admin-stories" class="admin-stories"><div class="loading">Loading…</div></div>
+      </section>
+    </section>
+  </main>
+  <footer class="site-footer"><b>SOLOMON SOCCER HUB</b><small>Private publishing dashboard</small></footer>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
