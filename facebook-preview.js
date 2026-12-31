@@ -37,13 +37,12 @@ export default async (request) => {
     apiURL.searchParams.set("id", `eq.${id}`);
 
     const result = await fetch(apiURL, {
-      headers: {
-        apikey: supabaseKey,
-        Authorization: `Bearer ${supabaseKey}`
-      }
-    });
+  headers: {
+    apikey: supabaseKey
+  }
+});
 
-    if (!result.ok) return;
+if (!result.ok) return;
 
     const stories = await result.json();
     const story = stories[0];
